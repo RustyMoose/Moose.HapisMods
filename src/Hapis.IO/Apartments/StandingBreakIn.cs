@@ -25,7 +25,7 @@ internal static class StandingBreakIn
 		}
 
 		var room = BaseNetworkable.serverEntities.Find(door.ApartmentId) as ApartmentRoom;
-		if (room == null || !room.IsCurrentlyRented() || room.IsAuthed(player.userID.Get(), default) || room.IsBreakInActive())
+		if (room == null || !room.IsCurrentlyRented() || room.IsAuthed(player.userID, default) || room.IsBreakInActive())
 		{
 			return false;
 		}
@@ -36,7 +36,7 @@ internal static class StandingBreakIn
 			return false;
 		}
 
-		var id = player.userID.Get();
+		var id = player.userID;
 		if (Active.ContainsKey(id))
 		{
 			return true;

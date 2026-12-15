@@ -51,7 +51,7 @@ internal static class GuardAccess
 		{
 			Timer = timer,
 			Door = door,
-			Payer = player.userID.Get(),
+			Payer = player.userID,
 			Team = player.currentTeam,
 			Until = Time.time + ConVar.ApartmentCommands.apartmentsecurityaccesstime
 		};
@@ -100,7 +100,7 @@ internal static class GuardAccess
 
 	private static bool Allowed(Grant grant, BasePlayer player)
 	{
-		var id = player.userID.Get();
+		var id = player.userID;
 		return id == grant.Payer || (grant.Team != 0 && player.currentTeam == grant.Team);
 	}
 
