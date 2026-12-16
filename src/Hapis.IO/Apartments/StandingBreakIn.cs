@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
+using Ferrite;
 using UnityEngine;
 
 namespace Moose.Hapis.IO.Apartments;

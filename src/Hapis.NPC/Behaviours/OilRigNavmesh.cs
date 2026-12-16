@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using Moose.Hapis.RustEdit2;
 using Rust.Ai.Gen2.Nav;
+using Ferrite;
 using UnityEngine;
 
 namespace Moose.Hapis.NPC.Behaviours;
@@ -36,7 +37,7 @@ internal static class OilRigNavmesh
 		}
 
 		_nextRigLook = Time.realtimeSinceStartup + RigRetrySeconds;
-		var monuments = UnityEngine.Object.FindObjectsOfType<MonumentInfo>();
+		var monuments = Ferrite.Object.FindObjectsOfType<MonumentInfo>();
 		if (monuments == null || monuments.Length == 0)
 		{
 			return;

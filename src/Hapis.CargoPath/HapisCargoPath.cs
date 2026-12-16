@@ -6,6 +6,7 @@ using System.Text;
 using System.Xml.Serialization;
 using ConVar;
 using Moose.Hapis.CargoPath.Models;
+using Ferrite;
 using UnityEngine;
 
 namespace Moose.Hapis.CargoPath;

@@ -9,8 +9,9 @@ using ConVar;
 using Moose.Hapis.IO.Behaviours;
 using Moose.Hapis.IO.Models;
 using ProtoBuf;
+using Ferrite;
 using UnityEngine;
-using Object = UnityEngine.Object;
+using Object = Ferrite.Object;
 
 namespace Moose.Hapis.IO;
 

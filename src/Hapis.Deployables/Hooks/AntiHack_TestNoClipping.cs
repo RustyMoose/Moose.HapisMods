@@ -1,5 +1,6 @@
 using HarmonyLib;
 using Moose.Hapis.Deployables.Doors;
+using Ferrite;
 using UnityEngine;
 
 namespace Moose.Hapis.Deployables.Hooks;

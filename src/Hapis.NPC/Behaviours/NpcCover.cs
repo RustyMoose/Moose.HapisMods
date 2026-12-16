@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using Ferrite;
 using UnityEngine;
 
 namespace Moose.Hapis.NPC.Behaviours;
@@ -226,7 +227,7 @@ internal static class NpcCover
 		}
 
 		var side = Vector3.Cross(Vector3.up, toThreat.normalized);
-		if (UnityEngine.Random.Range(0, 2) == 0)
+		if (Ferrite.Random.Range(0, 2) == 0)
 		{
 			side = -side;
 		}
@@ -289,11 +290,11 @@ internal static class NpcCover
 			if (gap <= ArriveDistance || settled)
 			{
 				tactic.Mode = Mode.InCover;
-				tactic.LeaveAt = now + UnityEngine.Random.Range(StayMin, StayMax);
+				tactic.LeaveAt = now + Ferrite.Random.Range(StayMin, StayMax);
 				tactic.Spot.User = npc;
 				tactic.Spot.UsedUntil = tactic.LeaveAt + 1f;
 				tactic.Up = false;
-				tactic.SwitchAt = now + UnityEngine.Random.Range(DownMin, DownMax);
+				tactic.SwitchAt = now + Ferrite.Random.Range(DownMin, DownMax);
 				navigator.Stop();
 				npc.SetDucked(true);
 				return;
@@ -338,7 +339,7 @@ internal static class NpcCover
 		if (now >= tactic.SwitchAt)
 		{
 			tactic.Up = !tactic.Up;
-			tactic.SwitchAt = now + (tactic.Up ? UnityEngine.Random.Range(UpMin, UpMax) : UnityEngine.Random.Range(DownMin, DownMax));
+			tactic.SwitchAt = now + (tactic.Up ? Ferrite.Random.Range(UpMin, UpMax) : Ferrite.Random.Range(DownMin, DownMax));
 		}
 
 		var clear = tactic.Up && ClearShot(npc, target);
@@ -415,7 +416,7 @@ internal static class NpcCover
 			npc.AttemptReload();
 		}
 
-		if (npc.healthFraction <= brain.HealBelowHealthFraction && UnityEngine.Random.Range(0f, 1f) <= brain.HealChance * PulseSeconds)
+		if (npc.healthFraction <= brain.HealBelowHealthFraction && Ferrite.Random.Range(0f, 1f) <= brain.HealChance * PulseSeconds)
 		{
 			var healing = npc.FindHealingItem();
 			if (healing != null && Vector3.Distance(npc.transform.position, target.transform.position) >= 5f)
@@ -534,7 +535,7 @@ internal static class NpcCover
 	private static List<Spot> AreaFor(NpcSpawner spawner, BaseNavigator navigator)
 	{
 		Vector3 home = spawner.serializedNPCSpawner.position;
-		var key = Vector3Int.RoundToInt(home);
+		var key = new Vector3Int(Mathf.RoundToInt(home.x), Mathf.RoundToInt(home.y), Mathf.RoundToInt(home.z));
 		if (Areas.TryGetValue(key, out var spots))
 		{
 			return spots;

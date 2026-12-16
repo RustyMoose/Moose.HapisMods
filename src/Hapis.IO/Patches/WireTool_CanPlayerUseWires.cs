@@ -14,7 +14,7 @@ internal class WireToolCanPlayerUseWires
     {
         _target = FindTarget();
 
-        UnityEngine.Debug.Log(_target != null
+        Ferrite.Debug.Log(_target != null
             ? $"[Hapis.IO] Wire hook patched on {_target.DeclaringType?.Name}.{_target.Name}"
             : "[Hapis.IO] Wire hook NOT found: wire protection is disabled");
 

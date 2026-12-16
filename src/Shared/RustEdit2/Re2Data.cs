@@ -7,6 +7,7 @@ using System.Text;
 using System.Xml;
 using Newtonsoft.Json.Linq;
 using ProtoBuf;
+using Ferrite;
 using UnityEngine;
 
 namespace Moose.Hapis.RustEdit2;

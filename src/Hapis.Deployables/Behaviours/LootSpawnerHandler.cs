@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Ferrite;
+using UnityEngine;
 
 namespace Moose.Hapis.Deployables.Behaviours;
 
@@ -52,7 +53,7 @@ public class LootSpawnerHandler : MonoBehaviour
 
 	public void BeginRespawnTimer()
 	{
-		var num = Mathf.Clamp(UnityEngine.Random.Range(respawnRateMin, respawnRateMax) * 60f, 60f, 2.1474836E+09f);
+		var num = Mathf.Clamp(Ferrite.Random.Range(respawnRateMin, respawnRateMax) * 60f, 60f, 2.1474836E+09f);
 		FindObjectsOfType<LootSpawnerHandler>();
 		if (Config.LogManagedSpawns)
 		{
@@ -67,7 +68,7 @@ public class LootSpawnerHandler : MonoBehaviour
 		
 		if (randomCrateIndex > -1)
 		{
-			var num = UnityEngine.Random.Range(0f, 1f);
+			var num = Ferrite.Random.Range(0f, 1f);
 			if (num < 0.2f)
 			{
 				strPrefab = randomCrateList[2];

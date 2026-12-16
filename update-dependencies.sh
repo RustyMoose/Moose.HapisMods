@@ -1,22 +1,20 @@
 #!/bin/bash
 
 OS=$1
-BRANCH=$2
+BRANCH=${2:-new-engine}
 
-if [ $# -lt 2 ]; then
-  echo "Error: This script requires 2 arguments."
-  echo "Usage: $0 <os> <branch>"
+if [ $# -lt 1 ]; then
+  echo "Error: This script requires at least 1 argument."
+  echo "Usage: $0 <os> [branch]    (branch defaults to new-engine)"
   exit 1
 fi
 
 VALID_OS=("windows" "linux")
-VALID_BRANCH=("public" "release" "staging")
 
 APP_ID=258550
-RUST_DEP_FILELIST_FILE="rust-dependency-filelist.txt"
 
 # Root
-ROOT_DIR=$(dirname "$(realpath $0)")
+ROOT_DIR=$(dirname "$(realpath "$0")")
 
 # Deps
 DEPS_DIR="$ROOT_DIR/dependencies/rust"
@@ -27,14 +25,9 @@ SHIPPED_DEPS_DIR="$DEPS_DIR/.shipped"
 TOOLS_DIR="$ROOT_DIR/tools"
 DD_DIR="$TOOLS_DIR/DepotDownloader"
 
-# Validate OS and Branch inputs.
-if [[ ! "${VALID_OS[@]}" =~ "${OS}" ]]; then
+# Validate OS input.
+if [[ ! " ${VALID_OS[*]} " =~ " ${OS} " ]]; then
     echo "Error: The OS you entered is not valid. Valid options are windows or linux."
-    exit 1
-fi
-
-if [[ ! "${VALID_BRANCH[@]}" =~ "${BRANCH}" ]]; then
-    echo "Error: The branch you entered is not valid. Valid options are public, release, or staging."
     exit 1
 fi
 
@@ -49,41 +42,35 @@ if [[ ! -f "$DD_DIR/DepotDownloader" ]]; then
     exit 1
 fi
 
-if [[ ! -f "$DD_DIR/$RUST_DEP_FILELIST_FILE" ]]; then
-    echo "Error: Could not find the rust dependency filelist."
+echo "Deleting all old deps..."
+rm -rf "$DEPS_DIR"/* "$TEMP_DEPS_DIR" "$SHIPPED_DEPS_DIR"
+
+mkdir -p "$TEMP_DEPS_DIR" "$SHIPPED_DEPS_DIR"
+
+# The new engine (Ferrite, .NET 11) ships its managed assemblies flat in bin/. The old Unity
+# builds used RustDedicated_Data/Managed/ instead, so a branch still on the old engine downloads
+# nothing here. Written here rather than kept in tools/DepotDownloader, which is gitignored.
+FILELIST="$TEMP_DEPS_DIR/filelist.txt"
+echo 'regex:^bin/[^/]+\.dll$' > "$FILELIST"
+
+echo "Downloading all new deps from branch '$BRANCH'..."
+if ! "$DD_DIR/DepotDownloader" -app $APP_ID -os "$OS" -branch "$BRANCH" -filelist "$FILELIST" -dir "$TEMP_DEPS_DIR"; then
+    echo "Error: An error occurred while downloading the dependencies."
+    rm -rf "$TEMP_DEPS_DIR"
     exit 1
 fi
 
-# Create all necessary directories.
-
-echo "Deleting all old deps..."
-rm -r $DEPS_DIR/*
-
-if [[ ! -d {$TEMP_DEPS_DIR} ]]; then
-    echo "Creating temp deps directory..."
-    mkdir -p $TEMP_DEPS_DIR
+if ! compgen -G "$TEMP_DEPS_DIR/bin/*.dll" > /dev/null; then
+    echo "Error: No assemblies were found in bin/. Is '$BRANCH' a new-engine branch?"
+    rm -rf "$TEMP_DEPS_DIR"
+    exit 1
 fi
-
-if [[ ! -d {$SHIPPED_DEPS_DIR} ]]; then
-    echo "Creating shipped deps directory..."
-    mkdir -p $SHIPPED_DEPS_DIR
-fi
-
-echo "Downloading all new deps..."
-$DD_DIR/DepotDownloader -app $APP_ID -os $OS -branch $BRANCH -filelist "$DD_DIR/$RUST_DEP_FILELIST_FILE" -dir "$TEMP_DEPS_DIR"
 
 echo "Moving dependencies from temp directory to shipped directory."
-mv $TEMP_DEPS_DIR/RustDedicated_Data/Managed/* $SHIPPED_DEPS_DIR
+mv "$TEMP_DEPS_DIR"/bin/*.dll "$SHIPPED_DEPS_DIR"
 
 echo "Deleting temp directories and files."
-rm -r $TEMP_DEPS_DIR
-
-if [ $? -eq 0 ]; then
-    echo "Download completed without errors."
-else 
-    echo "Error: An error occurred while downloading the dependencies."
-    exit 1
-fi
+rm -rf "$TEMP_DEPS_DIR"
 
 echo "Dependencies have been successfully updated."
 exit 0

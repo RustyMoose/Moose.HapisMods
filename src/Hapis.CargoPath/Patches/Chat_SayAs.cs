@@ -15,7 +15,7 @@ internal class ChatSayAs
     {
         _target = FindTarget();
 
-        UnityEngine.Debug.Log(_target != null
+        Ferrite.Debug.Log(_target != null
             ? $"[Hapis.CargoPath] Chat hook patched on {_target.DeclaringType?.Name}.{_target.Name}"
             : "[Hapis.CargoPath] Chat hook NOT found: chat handling is disabled");
 

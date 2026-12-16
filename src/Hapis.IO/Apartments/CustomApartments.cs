@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Ferrite;
 using UnityEngine;
 
 namespace Moose.Hapis.IO.Apartments;
@@ -19,7 +20,7 @@ internal static class CustomApartments
 
 	private static bool Check()
 	{
-		var monuments = UnityEngine.Object.FindObjectsOfType<MonumentInfo>()
+		var monuments = Ferrite.Object.FindObjectsOfType<MonumentInfo>()
 			.Where(m => m != null && m.name.ToLowerInvariant().Contains("apartment"))
 			.ToList();
 

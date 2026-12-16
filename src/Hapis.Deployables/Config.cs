@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Moose.Hapis.Deployables.Models;
+using Ferrite;
 using UnityEngine;
 
 namespace Moose.Hapis.Deployables;

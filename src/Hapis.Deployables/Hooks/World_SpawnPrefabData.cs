@@ -19,19 +19,19 @@ internal class World_SpawnPrefabData
 
         if (_target != null)
         {
-            UnityEngine.Debug.Log(
+            Ferrite.Debug.Log(
                 $"[Hapis.Deployables] SpawnPrefabData hook patched on {_target.DeclaringType?.Name}.{_target.Name}");
             return true;
         }
 
-        UnityEngine.Debug.Log("[Hapis.Deployables] SpawnPrefabData hook NOT found: prefab data spawn handling is disabled");
+        Ferrite.Debug.Log("[Hapis.Deployables] SpawnPrefabData hook NOT found: prefab data spawn handling is disabled");
 
         // Diagnostic: list every World method that touches PrefabData
         foreach (var m in AccessTools.GetDeclaredMethods(typeof(World))
                      .Where(x => x.GetParameters().Any(p => p.ParameterType == typeof(PrefabData))
                                  || x.ReturnType == typeof(PrefabData)))
         {
-            UnityEngine.Debug.Log(
+            Ferrite.Debug.Log(
                 $"[Hapis.Deployables] World candidate: {(m.IsStatic ? "static " : "")}{m.ReturnType.Name} {m.Name}({string.Join(", ", m.GetParameters().Select(p => p.ParameterType.Name + " " + p.Name))})");
         }
 

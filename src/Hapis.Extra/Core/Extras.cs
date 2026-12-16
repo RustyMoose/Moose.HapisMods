@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
+using Ferrite;
 using UnityEngine;
 
 namespace Moose.Hapis.Extra;
@@ -38,7 +39,7 @@ internal static class Extras
 		CargoDocks.Report();
 
 		var ticker = new GameObject("HapisExtras.Ticker");
-		UnityEngine.Object.DontDestroyOnLoad(ticker);
+		Ferrite.Object.DontDestroyOnLoad(ticker);
 		ticker.AddComponent<Ticker>();
 	}
 

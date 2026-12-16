@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
+using Ferrite;
 using UnityEngine;
 
 namespace Moose.Hapis.NPC.Behaviours;
@@ -84,7 +85,7 @@ internal static class OilRigStairs
 		var templates = new Dictionary<string, (Vector3 Low, Vector3 High)>();
 		var missing = new List<Transform>();
 		var kinds = new Dictionary<string, int[]>();
-		foreach (var stairs in UnityEngine.Object.FindObjectsOfType<Transform>())
+		foreach (var stairs in Ferrite.Object.FindObjectsOfType<Transform>())
 		{
 			if (!IsStairs(stairs))
 			{
@@ -233,7 +234,7 @@ internal static class OilRigStairs
 				}
 
 				seen++;
-				if (UnityEngine.Random.Range(0, seen) == 0)
+				if (Ferrite.Random.Range(0, seen) == 0)
 				{
 					from = a;
 					to = b;

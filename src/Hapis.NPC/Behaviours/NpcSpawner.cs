@@ -3,9 +3,11 @@ using Facepunch;
 using Moose.Hapis.NPC.Enums;
 using Moose.Hapis.NPC.Models;
 using Rust;
+using Ferrite;
 using UnityEngine;
-using UnityEngine.AI;
-using UnityEngine.SceneManagement;
+using Ferrite.AI;
+using Rust.Ai.Gen2;
+using Ferrite.SceneManagement;
 
 namespace Moose.Hapis.NPC.Behaviours;
 
@@ -158,7 +160,7 @@ public class NpcSpawner : MonoBehaviour
 				val2 = val3.GetComponent<ScarecrowNPC>();
 				try
 				{
-					var component = val3.GetComponent<NavMeshAgent>();
+					var component = val3.GetComponent<RustNavMeshAgent>();
 					if (component != null)
 					{
 						component.areaMask = areaMask;
@@ -196,7 +198,7 @@ public class NpcSpawner : MonoBehaviour
 				BOT = val;
 				try
 				{
-					var component2 = val.GetComponent<NavMeshAgent>();
+					var component2 = val.GetComponent<RustNavMeshAgent>();
 					if (component2 != null)
 					{
 						component2.areaMask = areaMask;

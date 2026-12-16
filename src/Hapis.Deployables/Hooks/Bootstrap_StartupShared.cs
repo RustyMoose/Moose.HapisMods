@@ -17,13 +17,13 @@ internal class BootstrapStartupShared
 
         if (_target != null)
         {
-            UnityEngine.Debug.Log(
+            Ferrite.Debug.Log(
                 $"[Hapis.Deployables] Startup hook patched on {_target.DeclaringType?.Name}.{_target.Name}");
             return true;
         }
 
         // Nothing to hook: create the instance right now so the mod still works
-        UnityEngine.Debug.Log("[Hapis.Deployables] No startup method found, creating instance at load");
+        Ferrite.Debug.Log("[Hapis.Deployables] No startup method found, creating instance at load");
         HapisDeployables.Instance = new HapisDeployables();
         return false;
     }

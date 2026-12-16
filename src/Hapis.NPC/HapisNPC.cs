@@ -10,8 +10,10 @@ using ConVar;
 using Moose.Hapis.NPC.Enums;
 using Moose.Hapis.NPC.Models;
 using Rust;
+using Ferrite;
 using UnityEngine;
-using UnityEngine.AI;
+using Ferrite.AI;
+using Rust.Ai.Gen2;
 
 namespace Moose.Hapis.NPC;
 
@@ -29,7 +31,6 @@ public class HapisNPC
 
 	private Coroutine? _npcThread;
 
-	private readonly MethodInfo? _startAttackCooldown = typeof(NPCPlayer).GetMethod("StartAttackCooldown", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
 
 	// NPCs spawned by this mod, so the ground snap only touches our NPCs (never vanilla ones).
 	private readonly HashSet<BaseEntity> _groundSnapNpcs = new();
@@ -240,7 +241,7 @@ public class HapisNPC
 					}
 					if (npcs.Respawning)
 					{
-						if (npcs.Delay <= UnityEngine.Time.time && !AnyPlayersNearby(npcs.serializedNPCSpawner.position, Config.SpawnBlockingDistance))
+						if (npcs.Delay <= Ferrite.Time.time && !AnyPlayersNearby(npcs.serializedNPCSpawner.position, Config.SpawnBlockingDistance))
 						{
 							npcs.SpawnNPC();
 						}
@@ -254,7 +255,7 @@ public class HapisNPC
 							_lastPlayerNear.Remove(npcs.BOT);
 						}
 						npcs.Respawning = true;
-						npcs.Delay = UnityEngine.Time.time + UnityEngine.Random.Range(npcs.serializedNPCSpawner.respawnMin, npcs.serializedNPCSpawner.respawnMax);
+						npcs.Delay = Ferrite.Time.time + Ferrite.Random.Range(npcs.serializedNPCSpawner.respawnMin, npcs.serializedNPCSpawner.respawnMax);
 						continue;
 					}
 					_groundSnapNpcs.Add(npcs.BOT);
@@ -304,7 +305,7 @@ public class HapisNPC
 								if (!(val2 == null) && !(val2).HasAttackCooldown() && Vector3.Distance(npcs.target.transform.position, ((Component)scarecrowNpc).transform.position) <= val2.maxDistance && scarecrowNpc.MeleeAttack())
 								{
 									(npcs.target.ToPlayer()).Hurt(val2.TotalDamage() * scarecrowNpc.damageScale, (DamageType)10, scarecrowNpc);
-									_startAttackCooldown.Invoke(val2, new object[1] { val2.attackSpacing });
+									val2.StartAttackCooldown(val2.attackSpacing);
 								}
 							}
 						}
@@ -433,7 +434,7 @@ public class HapisNPC
 		var position = entity.ServerPosition;
 		var start = position + Vector3.up * GroundSnapRayStart;
 		var distance = GroundSnapRayStart + GroundSnapMaxDrop;
-		if (UnityEngine.Physics.Raycast(start, Vector3.down, out var hit, distance, GroundSnapLayerMask, QueryTriggerInteraction.Ignore))
+		if (Ferrite.Physics.Raycast(start, Vector3.down, out var hit, distance, GroundSnapLayerMask, QueryTriggerInteraction.Ignore))
 		{
 			var prefabName = GetFloorPrefabName(hit.collider);
 
@@ -491,7 +492,7 @@ public class HapisNPC
 			return true;
 		}
 
-		var count = UnityEngine.Physics.SphereCastNonAlloc(from, 0.3f, step / distance, DoorCheckHits, distance + 0.5f, DoorCheckLayerMask, QueryTriggerInteraction.Ignore);
+		var count = Ferrite.Physics.SphereCastNonAlloc(from, 0.3f, step / distance, DoorCheckHits, distance + 0.5f, DoorCheckLayerMask, QueryTriggerInteraction.Ignore);
 		for (var i = 0; i < count; i++)
 		{
 			var collider = DoorCheckHits[i].collider;
@@ -533,7 +534,7 @@ public class HapisNPC
 			return;
 		}
 
-		var now = UnityEngine.Time.time;
+		var now = Ferrite.Time.time;
 		var position = bot.ServerPosition;
 		Vector3 home = npcs.serializedNPCSpawner.position;
 		var leash = Mathf.Max(npcs.RoamDistance, LostMinDistance);
@@ -623,7 +624,7 @@ public class HapisNPC
 
 		if (AnyConnectedPlayerNear(entity.transform.position, WakeDistance))
 		{
-			_lastPlayerNear[entity] = UnityEngine.Time.time;
+			_lastPlayerNear[entity] = Ferrite.Time.time;
 			((IAISleepable)brain).WakeAI();
 			return true;
 		}
@@ -633,7 +634,7 @@ public class HapisNPC
 			return false;
 		}
 
-		if (UnityEngine.Time.time - last < SleepDelay)
+		if (Ferrite.Time.time - last < SleepDelay)
 		{
 			return true;
 		}
@@ -790,7 +791,7 @@ public class HapisNPC
 			for (var attempt = 0; attempt < 5; attempt++)
 			{
 				Vector3 val2 = npcs.serializedNPCSpawner.position;
-				Vector2 val3 = UnityEngine.Random.insideUnitCircle * num;
+				Vector2 val3 = Ferrite.Random.insideUnitCircle * num;
 				val2 += new Vector3(val3.x, 0f, val3.y);
 
 				// Put the random spot onto Rust's walking surface, so Rust can actually plan a path there.
@@ -836,8 +837,8 @@ public class HapisNPC
 		{
 			case NpcType.Scientist:
 				CreateCloths(npc, "hazmatsuit_scientist");
-				CreateGun(npc, UnityEngine.Random.value < ScientistPistolChance ? "pistol.m92" : "rifle.lr300", "weapon.mod.flashlight");
-				if (UnityEngine.Random.value < Config.ScientistGrenadeChance)
+				CreateGun(npc, Ferrite.Random.value < ScientistPistolChance ? "pistol.m92" : "rifle.lr300", "weapon.mod.flashlight");
+				if (Ferrite.Random.value < Config.ScientistGrenadeChance)
 				{
 					CreateGrenade(npc);
 				}
@@ -848,7 +849,7 @@ public class HapisNPC
 				break;
 			case NpcType.HeavyScientist:
 				CreateCloths(npc, "scientistsuit_heavy");
-				switch (UnityEngine.Random.Range(0, 3))
+				switch (Ferrite.Random.Range(0, 3))
 				{
 					case 0:
 						CreateGun(npc, "lmg.m249", "weapon.mod.flashlight");
@@ -876,7 +877,7 @@ public class HapisNPC
 				break;
 			case NpcType.Scarecrow:
 				CreateCloths(npc, "halloween.mummysuit");
-				switch (UnityEngine.Random.Range(0, 3))
+				switch (Ferrite.Random.Range(0, 3))
 				{
 					case 0:
 						CreateGun(npc, "pitchfork");
@@ -997,7 +998,7 @@ public class HapisNPC
 
 	public static bool IsOnGround(ref Vector3 position, out int areaMask)
 	{
-		if (NavMesh.SamplePosition(position, out var navMeshHit, 8f, -1))
+		if (RustNavMeshHelpers.SamplePosition(position, out var navMeshHit, 8f, -1))
 		{
 			areaMask = navMeshHit.mask;
 			position = navMeshHit.position;

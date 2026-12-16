@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using HarmonyLib;
+using Ferrite;
 using UnityEngine;
 
 namespace Moose.Hapis.Extra;

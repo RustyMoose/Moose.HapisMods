@@ -24,7 +24,7 @@ internal class Bootstrap_Shutdown
 
         _target = FindTarget();
 
-        UnityEngine.Debug.Log(_target != null
+        Ferrite.Debug.Log(_target != null
             ? $"[Hapis.IO] Shutdown hook patched on {_target.DeclaringType?.Name}.{_target.Name}"
             : "[Hapis.IO] No shutdown method found, using process-exit fallback");
 

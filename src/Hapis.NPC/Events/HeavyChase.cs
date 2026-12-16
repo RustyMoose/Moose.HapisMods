@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using Moose.Hapis.NPC.Behaviours;
+using Ferrite;
 using UnityEngine;
 
 namespace Moose.Hapis.NPC.Events;
@@ -149,7 +150,7 @@ internal sealed class HeavyChase : MonoBehaviour
 			return;
 		}
 
-		_nextRoam = Time.time + UnityEngine.Random.Range(RoamPauseMin, RoamPauseMax);
+		_nextRoam = Time.time + Ferrite.Random.Range(RoamPauseMin, RoamPauseMax);
 		_hurry = false;
 
 		var here = _npc.transform.position;
@@ -159,7 +160,7 @@ internal sealed class HeavyChase : MonoBehaviour
 			return;
 		}
 
-		if (UnityEngine.Random.value < StairChance && OilRigStairs.Any(here, LevelGap, RoamRadius, out _, out var other))
+		if (Ferrite.Random.value < StairChance && OilRigStairs.Any(here, LevelGap, RoamRadius, out _, out var other))
 		{
 			Head(navigator, other);
 			return;
@@ -167,7 +168,7 @@ internal sealed class HeavyChase : MonoBehaviour
 
 		for (var i = 0; i < RoamTries; i++)
 		{
-			var circle = UnityEngine.Random.insideUnitCircle * RoamRadius;
+			var circle = Ferrite.Random.insideUnitCircle * RoamRadius;
 			var spot = here + new Vector3(circle.x, 0f, circle.y);
 			if (navigator.GetNearestNavmeshPosition(spot, out var walkable, 4f) && Vector3.Distance(walkable, _home) <= Tether && navigator.SetDestination(walkable, BaseNavigator.NavigationSpeed.Slow, 0f, 0f))
 			{
@@ -175,7 +176,7 @@ internal sealed class HeavyChase : MonoBehaviour
 			}
 		}
 
-		var stray = UnityEngine.Random.insideUnitCircle.normalized * RoamRadius;
+		var stray = Ferrite.Random.insideUnitCircle.normalized * RoamRadius;
 		StartCoroutine(Stride(navigator, here + new Vector3(stray.x, 0f, stray.y)));
 	}
 

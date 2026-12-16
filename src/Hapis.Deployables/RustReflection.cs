@@ -39,14 +39,14 @@ internal static class RustReflection
             if (!_loggedRefill)
             {
                 _loggedRefill = true;
-                UnityEngine.Debug.LogError("[Hapis.Deployables] NPCVendingMachine.refillTimes not found. Fields: " +
+                Ferrite.Debug.LogError("[Hapis.Deployables] NPCVendingMachine.refillTimes not found. Fields: " +
                     string.Join(", ", typeof(NPCVendingMachine).GetFields(AllInstance)
                         .Select(f => f.FieldType.Name + " " + f.Name)));
             }
         }
         catch (Exception e)
         {
-            UnityEngine.Debug.LogError("[Hapis.Deployables] SetRefillTimes failed: " + e.Message);
+            Ferrite.Debug.LogError("[Hapis.Deployables] SetRefillTimes failed: " + e.Message);
         }
     }
 
@@ -74,7 +74,7 @@ internal static class RustReflection
             if (!_loggedLimited)
             {
                 _loggedLimited = true;
-                UnityEngine.Debug.LogError("[Hapis.Deployables] _limitedNetworking / limitNetworking not found on BaseEntity. Bool members: " +
+                Ferrite.Debug.LogError("[Hapis.Deployables] _limitedNetworking / limitNetworking not found on BaseEntity. Bool members: " +
                     string.Join(", ", typeof(BaseEntity).GetFields(AllInstance)
                         .Where(f => f.FieldType == typeof(bool) && f.Name.ToLower().Contains("network"))
                         .Select(f => f.Name)));
@@ -82,7 +82,7 @@ internal static class RustReflection
         }
         catch (Exception e)
         {
-            UnityEngine.Debug.LogError("[Hapis.Deployables] SetLimitedNetworking failed: " + e.Message);
+            Ferrite.Debug.LogError("[Hapis.Deployables] SetLimitedNetworking failed: " + e.Message);
         }
     }
 }

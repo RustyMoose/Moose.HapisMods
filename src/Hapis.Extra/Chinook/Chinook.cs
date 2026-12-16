@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Ferrite;
 using UnityEngine;
 
 namespace Moose.Hapis.Extra;
@@ -140,7 +141,7 @@ internal static class Chinook
 		var drop = run.Point;
 		var floor = Mathf.Max(drop.y, ChinookRoute.Ground(drop)) + 2f;
 		var spot = new Vector3(drop.x, Mathf.Max(heli.transform.position.y - 5f, floor), drop.z);
-		var turn = Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f);
+		var turn = Quaternion.Euler(0f, Ferrite.Random.Range(0f, 360f), 0f);
 		var crate = GameManager.server.CreateEntity(heli.lockedCratePrefab.resourcePath, spot, turn, true) as HackableLockedCrate;
 		if (crate == null)
 		{
@@ -174,7 +175,7 @@ internal static class Chinook
 		var start = Vector3.zero;
 		for (var i = 0; i < 10; i++)
 		{
-			var angle = UnityEngine.Random.Range(0f, Mathf.PI * 2f);
+			var angle = Ferrite.Random.Range(0f, Mathf.PI * 2f);
 			start = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * (half - 60f);
 			if ((start - flatDrop).magnitude > 400f)
 			{

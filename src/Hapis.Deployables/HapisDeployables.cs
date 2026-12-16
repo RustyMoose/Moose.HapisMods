@@ -11,9 +11,11 @@ using Moose.Hapis.Deployables.Behaviours;
 using Moose.Hapis.Deployables.Models;
 using ProtoBuf;
 using Rust;
+using Ferrite;
 using UnityEngine;
-using UnityEngine.AI;
-using UnityEngine.SceneManagement;
+using Ferrite.AI;
+using Rust.Ai.Gen2.Nav;
+using Ferrite.SceneManagement;
 
 namespace Moose.Hapis.Deployables;
 
@@ -55,7 +57,7 @@ public class HapisDeployables
         {
             var num = 0;
             var list = _spawners.SelectMany(spawner => spawner.ManagedPrefabIDs()).ToList();
-            var array = UnityEngine.Object.FindObjectsOfType<BaseEntity>();
+            var array = Ferrite.Object.FindObjectsOfType<BaseEntity>();
 
             foreach (var baseEntity in array)
             {
@@ -84,7 +86,7 @@ public class HapisDeployables
         try
         {
             var num2 = 0;
-            var array = UnityEngine.Object.FindObjectsOfType<BaseEntity>();
+            var array = Ferrite.Object.FindObjectsOfType<BaseEntity>();
 
             foreach (var entity in array)
             {
@@ -147,7 +149,7 @@ public class HapisDeployables
         try
         {
             Debug.LogWarning("[Hapis.Deployables] Creating " + _lootSpawnerHandlers.Count + " Loot Spawner Managers.");
-            var array2 = UnityEngine.Object.FindObjectsOfType<LootSpawnerHandler>();
+            var array2 = Ferrite.Object.FindObjectsOfType<LootSpawnerHandler>();
             foreach (var obj6 in array2)
             {
                 obj6.CancelInvoke("RespawnLootbox");
@@ -185,7 +187,7 @@ public class HapisDeployables
                             baseEntity2.Spawn();
                             var animalSpawner = baseEntity2.gameObject.AddComponent<AnimalSpawner>();
                             animalSpawner.PD = animalsSpawner;
-                            animalSpawner.Lifetime = UnityEngine.Time.time + Config.AnimalsMinRespawnDelay;
+                            animalSpawner.Lifetime = Ferrite.Time.time + Config.AnimalsMinRespawnDelay;
                             if (Config.LogManagedSpawns)
                             {
                                 Debug.LogWarning("[Hapis.Deployables] Spawned " + baseEntity2 + " @ " + baseEntity2.transform.position);
@@ -385,7 +387,7 @@ public class HapisDeployables
             return null;
         }
 
-        var num2 = UnityEngine.Random.Range(0f, num);
+        var num2 = Ferrite.Random.Range(0f, num);
 
         foreach (var prefab in spawnGroup.prefabs)
         {
@@ -632,8 +634,8 @@ public class HapisDeployables
         lootContainer.Invoke(delegate
         {
             ContainerRespawner(lootContainer, lootableContainerData);
-        }, Mathf.Clamp(UnityEngine.Random.Range(lootableContainerData.refreshRateMin, lootableContainerData.refreshRateMax) * 60, 60, int.MaxValue));
-        var num = UnityEngine.Random.Range(lootableContainerData.spawnAmountMin, lootableContainerData.spawnAmountMax);
+        }, Mathf.Clamp(Ferrite.Random.Range(lootableContainerData.refreshRateMin, lootableContainerData.refreshRateMax) * 60, 60, int.MaxValue));
+        var num = Ferrite.Random.Range(lootableContainerData.spawnAmountMin, lootableContainerData.spawnAmountMax);
         lootContainer.inventory.ServerInitialize(null, num);
         lootContainer.inventory.GiveUID();
         var list = new List<LootableItemData>(lootableContainerData.items);
@@ -649,11 +651,11 @@ public class HapisDeployables
             Item item;
             if (!lootableItemData.blueprint)
             {
-                item = ItemManager.CreateByName(lootableItemData.shortname, Mathf.Clamp(UnityEngine.Random.Range(lootableItemData.minimum, lootableItemData.maximum), 1, int.MaxValue));
+                item = ItemManager.CreateByName(lootableItemData.shortname, Mathf.Clamp(Ferrite.Random.Range(lootableItemData.minimum, lootableItemData.maximum), 1, int.MaxValue));
             }
             else
             {
-                item = ItemManager.CreateByName("blueprintbase", Mathf.Clamp(UnityEngine.Random.Range(lootableItemData.minimum, lootableItemData.maximum), 1, int.MaxValue));
+                item = ItemManager.CreateByName("blueprintbase", Mathf.Clamp(Ferrite.Random.Range(lootableItemData.minimum, lootableItemData.maximum), 1, int.MaxValue));
                 var itemDefinition = ItemManager.itemList.Find(x => x.shortname == lootableItemData.shortname);
                 item.blueprintTarget = itemDefinition != null ? itemDefinition.itemid : 0;
             }
@@ -697,7 +699,7 @@ public class HapisDeployables
                     refillAmount = 1,
                     refillDelay = 10f
                 };
-                array[i] = UnityEngine.Time.realtimeSinceStartup + 10f;
+                array[i] = Ferrite.Time.realtimeSinceStartup + 10f;
                 list2.Add(item);
             }
         }
@@ -727,7 +729,7 @@ public class HapisDeployables
 
         gameObject.name = prefabName;
         SceneManager.MoveGameObjectToScene(gameObject, Rust.Server.EntityScene);
-        UnityEngine.Object.Destroy(gameObject.GetComponent<Spawnable>());
+        Ferrite.Object.Destroy(gameObject.GetComponent<Spawnable>());
 
         if (!gameObject.activeSelf)
         {
@@ -1116,7 +1118,7 @@ public class HapisDeployables
                                 {
                                     (baseEntity as StabilityEntity).grounded = true;
                                 }
-                                UnityEngine.Object.Destroy(baseEntity.GetComponent<GroundWatch>());
+                                Ferrite.Object.Destroy(baseEntity.GetComponent<GroundWatch>());
                                 if (baseEntity.PrefabName.Contains("vehicles") || baseEntity.PrefabName.Contains("ch47.entity"))
                                 {
                                     Debug.Log("BE VEHICLE was found null anyway " + baseEntity.PrefabName);
@@ -1137,9 +1139,11 @@ public class HapisDeployables
                                         }
                                     }, 5f);
                                 }
-                                if (baseEntity.gameObject.GetComponent<NavMeshObstacle>() == null)
+                                // Ferrite has no NavMeshObstacle carving: the navmesh is re-baked per tile from colliders.
+                                // DecayEntity queues that rebuild itself on spawn (PostInitShared); anything else has to ask.
+                                if (baseEntity is not DecayEntity)
                                 {
-                                    baseEntity.gameObject.AddComponent<NavMeshObstacle>().carving = true;
+                                    RustNavigation.Instance?.RebuildTilesUnder(baseEntity);
                                 }
                             }
                             goto IL_054b;

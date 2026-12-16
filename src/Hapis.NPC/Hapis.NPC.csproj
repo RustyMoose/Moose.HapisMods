@@ -3,7 +3,7 @@
         <RootNamespace>Moose.Hapis.NPC</RootNamespace>
         <ProjectGuid>{456B02F9-F5FD-41EB-A7D4-91B585A3F8C6}</ProjectGuid>
 
-        <TargetFramework>net48</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <OutputType>Library</OutputType>
         <Configurations>Debug;Release</Configurations>
         <LangVersion>13</LangVersion>
@@ -40,21 +40,16 @@
         <Reference Include="Facepunch.System" />
         <Reference Include="Facepunch.Unity" />
         <Reference Include="Facepunch.UnityEngine" />
-        <Reference Include="mscorlib" />
-        <Reference Include="netstandard" />
+        <Reference Include="Ferrite.Engine" />
+        <Reference Include="Ferrite.Engine.Math" />
+        <Reference Include="Ferrite.Host" />
+        <Reference Include="Ferrite.Navigation" />
+        <Reference Include="Ferrite.Physics" />
         <Reference Include="Newtonsoft.Json" />
         <Reference Include="Rust.Data" />
         <Reference Include="Rust.Global" />
         <Reference Include="Rust.Harmony" />
         <Reference Include="Rust.World" />
-        <Reference Include="System" />
-        <Reference Include="System.ComponentModel.Composition" />
-        <Reference Include="System.Core" />
-        <Reference Include="System.Web" />
-        <Reference Include="UnityEngine" />
-        <Reference Include="UnityEngine.AIModule" />
-        <Reference Include="UnityEngine.CoreModule" />
-        <Reference Include="UnityEngine.PhysicsModule" />
     </ItemGroup>
     <ItemGroup>
         <Compile Include="..\Shared\**\*.cs" LinkBase="Shared" />

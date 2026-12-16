@@ -5,6 +5,7 @@ using System.Reflection;
 using HarmonyLib;
 using Moose.Hapis.RustEdit2;
 using Newtonsoft.Json.Linq;
+using Ferrite;
 using UnityEngine;
 
 namespace Moose.Hapis.Deployables.MapSettings;
@@ -245,7 +246,7 @@ internal static class Re2Settings
 		}
 
 		var applied = 0;
-		foreach (var trigger in UnityEngine.Object.FindObjectsOfType<TriggerRadiation>())
+		foreach (var trigger in Ferrite.Object.FindObjectsOfType<TriggerRadiation>())
 		{
 			var node = trigger.transform;
 			for (var depth = 0; depth < 3 && node != null; depth++, node = node.parent)

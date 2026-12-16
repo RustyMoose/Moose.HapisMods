@@ -6,4 +6,25 @@
 
         <AssemblySearchPaths>$(RustDeps);$(AssemblySearchPaths)</AssemblySearchPaths>
     </PropertyGroup>
+
+    <!-- CoreCLR enforces member visibility, so code compiled against the publicized assemblies
+         needs [IgnoresAccessChecksTo] for each of them; see src/IgnoresAccessChecksToAttribute.cs.
+         Keep this list in step with the game assemblies the projects reference that
+         unprivate-dependencies.sh publicizes. -->
+    <ItemGroup>
+        <Compile Include="$(MSBuildThisFileDirectory)src\IgnoresAccessChecksToAttribute.cs" Link="Properties\IgnoresAccessChecksToAttribute.cs" />
+
+        <PublicizedAssembly Include="Assembly-CSharp;Assembly-CSharp-firstpass" />
+        <PublicizedAssembly Include="Facepunch.Console;Facepunch.Network;Facepunch.Sqlite;Facepunch.System;Facepunch.Unity;Facepunch.UnityEngine" />
+        <PublicizedAssembly Include="Rust.Data;Rust.Global;Rust.Harmony;Rust.Localization;Rust.World" />
+    </ItemGroup>
+
+    <!-- Inside a target so %(PublicizedAssembly.Identity) batches into one attribute per assembly. -->
+    <Target Name="AddIgnoresAccessChecksToAttributes" BeforeTargets="CreateGeneratedAssemblyInfoInputsCacheFile">
+        <ItemGroup>
+            <AssemblyAttribute Include="System.Runtime.CompilerServices.IgnoresAccessChecksToAttribute">
+                <_Parameter1>%(PublicizedAssembly.Identity)</_Parameter1>
+            </AssemblyAttribute>
+        </ItemGroup>
+    </Target>
 </Project>

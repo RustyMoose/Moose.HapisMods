@@ -1,4 +1,5 @@
 using System.Collections;
+using Ferrite;
 using UnityEngine;
 
 namespace Moose.Hapis.NPC.Behaviours;

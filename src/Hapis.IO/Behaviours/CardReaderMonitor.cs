@@ -1,3 +1,4 @@
+using Ferrite;
 using UnityEngine;
 
 namespace Moose.Hapis.IO.Behaviours;
