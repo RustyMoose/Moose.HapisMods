@@ -1,7 +1,6 @@
 using System;
-using HarmonyLib;
 using Ferrite;
-using UnityEngine;
+using HarmonyLib;
 
 namespace Moose.Hapis.NPC.Hooks;
 

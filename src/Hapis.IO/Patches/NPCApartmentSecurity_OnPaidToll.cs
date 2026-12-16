@@ -1,8 +1,7 @@
 using System;
+using Ferrite;
 using HarmonyLib;
 using Moose.Hapis.IO.Apartments;
-using Ferrite;
-using UnityEngine;
 
 namespace Moose.Hapis.IO.Patches;
 

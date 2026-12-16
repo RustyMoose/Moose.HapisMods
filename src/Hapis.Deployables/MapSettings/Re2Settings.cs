@@ -2,11 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using Ferrite;
 using HarmonyLib;
 using Moose.Hapis.RustEdit2;
 using Newtonsoft.Json.Linq;
-using Ferrite;
-using UnityEngine;
 
 namespace Moose.Hapis.Deployables.MapSettings;
 

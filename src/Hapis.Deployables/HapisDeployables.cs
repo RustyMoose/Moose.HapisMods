@@ -7,15 +7,14 @@ using System.Text;
 using System.Xml.Serialization;
 using ConVar;
 using Facepunch;
+using Ferrite;
+using Ferrite.SceneManagement;
 using Moose.Hapis.Deployables.Behaviours;
 using Moose.Hapis.Deployables.Models;
 using ProtoBuf;
 using Rust;
-using Ferrite;
-using UnityEngine;
-using Ferrite.AI;
 using Rust.Ai.Gen2.Nav;
-using Ferrite.SceneManagement;
+using UnityEngine;
 
 namespace Moose.Hapis.Deployables;
 

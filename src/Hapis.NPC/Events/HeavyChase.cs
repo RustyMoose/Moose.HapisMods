@@ -2,10 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
+using Ferrite;
 using HarmonyLib;
 using Moose.Hapis.NPC.Behaviours;
-using Ferrite;
-using UnityEngine;
 
 namespace Moose.Hapis.NPC.Events;
 

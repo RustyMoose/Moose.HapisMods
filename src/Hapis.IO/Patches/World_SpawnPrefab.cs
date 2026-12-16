@@ -1,9 +1,8 @@
 using System;
 using System.Linq;
 using System.Reflection;
-using HarmonyLib;
 using Ferrite;
-using UnityEngine;
+using HarmonyLib;
 
 namespace Moose.Hapis.IO.Patches;
 

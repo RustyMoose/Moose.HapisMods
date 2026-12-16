@@ -1,13 +1,11 @@
 using System.Collections.Generic;
 using Facepunch;
+using Ferrite;
+using Ferrite.SceneManagement;
 using Moose.Hapis.NPC.Enums;
 using Moose.Hapis.NPC.Models;
 using Rust;
-using Ferrite;
-using UnityEngine;
-using Ferrite.AI;
 using Rust.Ai.Gen2;
-using Ferrite.SceneManagement;
 
 namespace Moose.Hapis.NPC.Behaviours;
 
@@ -368,4 +366,4 @@ public class NpcSpawner : MonoBehaviour
 				break;
 		}
 	}
-}
+}

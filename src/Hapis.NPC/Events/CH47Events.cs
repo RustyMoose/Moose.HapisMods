@@ -1,11 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Ferrite;
 using HarmonyLib;
 using Moose.Hapis.NPC.Behaviours;
 using Moose.Hapis.RustEdit2;
 using Newtonsoft.Json.Linq;
-using Ferrite;
 using UnityEngine;
 
 namespace Moose.Hapis.NPC.Events;

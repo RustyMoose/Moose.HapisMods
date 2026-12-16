@@ -3,17 +3,15 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using System.Reflection;
 using System.Text;
 using System.Xml.Serialization;
 using ConVar;
+using Ferrite;
 using Moose.Hapis.NPC.Enums;
 using Moose.Hapis.NPC.Models;
 using Rust;
-using Ferrite;
-using UnityEngine;
-using Ferrite.AI;
 using Rust.Ai.Gen2;
+using UnityEngine;
 
 namespace Moose.Hapis.NPC;
 
@@ -1064,4 +1062,4 @@ public class HapisNPC
 			return default;
 		}
 	}
-}
+}

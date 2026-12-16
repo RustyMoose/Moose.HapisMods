@@ -1,10 +1,9 @@
 using System;
 using System.Collections.Generic;
+using Ferrite;
 using HarmonyLib;
 using Moose.Hapis.RustEdit2;
 using Rust.Ai.Gen2.Nav;
-using Ferrite;
-using UnityEngine;
 
 namespace Moose.Hapis.NPC.Behaviours;
 

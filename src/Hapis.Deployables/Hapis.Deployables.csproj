@@ -33,22 +33,17 @@
     <ItemGroup>
         <Reference Include="0Harmony" />
         <Reference Include="Assembly-CSharp" />
-        <Reference Include="Assembly-CSharp-firstpass" />
         <Reference Include="Facepunch.Console" />
         <Reference Include="Facepunch.Network" />
-        <Reference Include="Facepunch.Sqlite" />
         <Reference Include="Facepunch.System" />
-        <Reference Include="Facepunch.Unity" />
         <Reference Include="Facepunch.UnityEngine" />
         <Reference Include="Ferrite.Engine" />
         <Reference Include="Ferrite.Engine.Math" />
         <Reference Include="Ferrite.Host" />
-        <Reference Include="Ferrite.Navigation" />
         <Reference Include="Ferrite.Physics" />
         <Reference Include="Newtonsoft.Json" />
         <Reference Include="Rust.Data" />
         <Reference Include="Rust.Global" />
-        <Reference Include="Rust.Harmony" />
         <Reference Include="Rust.World" />
     </ItemGroup>
     <ItemGroup>

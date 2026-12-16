@@ -1,6 +1,5 @@
-﻿using HarmonyLib;
-using Ferrite;
-using UnityEngine;
+﻿using Ferrite;
+using HarmonyLib;
 
 // ReSharper disable InconsistentNaming
 

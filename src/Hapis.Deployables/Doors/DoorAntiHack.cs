@@ -1,7 +1,7 @@
 using System;
 using System.Reflection;
-using HarmonyLib;
 using Ferrite;
+using HarmonyLib;
 using UnityEngine;
 
 namespace Moose.Hapis.Deployables.Doors;
